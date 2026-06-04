@@ -60,6 +60,51 @@ Sistema embarcado desenvolvido em Arduino para monitoramento de ambiente em miss
 
 ---
 
+## 📖 Como Usar o Sistema
+
+### 1. Inicialização
+Ao ligar o Arduino, o sistema exibe uma animação de boas-vindas no LCD e em seguida abre o **menu de configuração**.
+
+### 2. Configuração de idioma e unidade de temperatura
+- O LCD exibe as opções de idioma (**Português / Inglês**)
+- Use o **Botão Próximo** (Botão Verde) para alternar entre as opções
+- Pressione o **Botão Confirmar** (Botão Azul) para selecionar
+- Em seguida, escolha a unidade de temperatura (**Celsius / Fahrenheit**) da mesma forma
+- Se já houver uma configuração salva, o sistema pergunta se deseja mantê-la (`OK=manter  >=cfg`)
+  - **Botão Confirmar** → mantém a configuração salva
+  - **Botão Próximo** → abre o menu de reconfiguração
+- Se nenhum botão for pressionado em 10 segundos, o sistema usa o padrão: **Português + Celsius**
+
+### 3. Seleção de peça
+- O LCD exibe `Escolha peça` com o nome da peça atual
+- Use o **Botão Próximo** para navegar entre as 5 opções:
+  - Coifa / Suporte / Tubeira / Tanque / Engrenagem
+- Pressione o **Botão Confirmar** para confirmar a peça desejada
+
+### 4. Monitoramento do ambiente
+Após a seleção, o sistema entra em modo de monitoramento contínuo:
+
+| LED | Significado | Ação possível |
+|---|---|---|
+| 🟢 Verde fixo | Ambiente liberado para impressão | Pressione Confirmar para fabricar |
+| 🟡 Amarelo piscando | Aviso — próximo dos limites | Aguarde normalização |
+| 🔴 Vermelho piscando + buzzer | Bloqueado — fora dos limites seguros | Impressão impedida automaticamente |
+
+### 5. Fabricação de uma peça
+- Com o LED verde aceso, o LCD exibe `Pressione OK para fabricar`
+- Pressione o **Botão Confirmar** para iniciar a fabricação
+- O sistema consome **10 unidades de filamento** do estoque
+- Ao concluir, exibe o estoque restante e retorna ao menu de seleção de peça
+- Se o estoque estiver abaixo de 10 unidades, a fabricação é bloqueada com a mensagem `Sem filamento!`
+
+### 6. Desligar e religar
+- Mantenha o **Botão Vermelho** pressionado por **2 segundos** para desligar
+- A tela apaga e os botões ficam inativos — o sistema **preserva o estado atual**
+- Para religar, mantenha o **Botão Vermelho** pressionado por **2 segundos** novamente
+- O sistema retoma exatamente de onde parou, sem passar pelo menu de peças novamente
+
+---
+
 ## 💻 Linguagem Utilizada
 
 O projeto foi desenvolvido em **C++** (linguagem padrão do Arduino), utilizando o **Wolwi** como ambiente de desenvolvimento. O código faz uso de recursos avançados como:
